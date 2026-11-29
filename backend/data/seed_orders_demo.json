@@ -1,0 +1,44 @@
+[
+  {
+    "order_no": "JD20261101001", "product_name": "轻薄笔记本 Pro 14", "category": "笔记本",
+    "amount": 6299, "quantity": 1, "status": "已完成", "order_date": "2026-11-01", "city": "北京",
+    "logistics": [
+      {"time": "2026-11-01 10:20", "node": "商家已揽收"},
+      {"time": "2026-11-02 08:40", "node": "干线运输中"},
+      {"time": "2026-11-03 09:15", "node": "到达北京转运中心"},
+      {"time": "2026-11-03 16:30", "node": "派送中，快递员已出发"},
+      {"time": "2026-11-03 18:05", "node": "已签收，感谢购买"}
+    ]
+  },
+  {
+    "order_no": "JD20261112002", "product_name": "无线降噪耳机 AirBuds Pro", "category": "耳机",
+    "amount": 899, "quantity": 1, "status": "配送中", "order_date": "2026-11-12", "city": "上海",
+    "logistics": [
+      {"time": "2026-11-12 14:02", "node": "商家已揽收"},
+      {"time": "2026-11-13 07:50", "node": "干线运输中"},
+      {"time": "2026-11-14 10:20", "node": "到达上海转运中心，派送中"}
+    ]
+  },
+  {
+    "order_no": "JD20261120003", "product_name": "扫地机器人 X9", "category": "清洁电器",
+    "amount": 2499, "quantity": 1, "status": "待发货", "order_date": "2026-11-20", "city": "成都",
+    "logistics": [
+      {"time": "2026-11-20 21:10", "node": "订单已支付，等待仓库备货发货"}
+    ]
+  },
+  {
+    "order_no": "JD20261125004", "product_name": "防风冲锋衣男款", "category": "服饰",
+    "amount": 459, "quantity": 1, "status": "已取消", "order_date": "2026-11-25", "city": "重庆",
+    "logistics": [
+      {"time": "2026-11-25 09:30", "node": "订单已取消，未发货"}
+    ]
+  },
+  {
+    "order_no": "JD20261126005", "product_name": "机械键盘 87 键", "category": "外设",
+    "amount": 399, "quantity": 1, "status": "退货中", "order_date": "2026-11-26", "city": "广州",
+    "logistics": [
+      {"time": "2026-11-26 11:00", "node": "退货申请已提交"},
+      {"time": "2026-11-26 15:40", "node": "待买家寄回，仓库签收后退款"}
+    ]
+  }
+]

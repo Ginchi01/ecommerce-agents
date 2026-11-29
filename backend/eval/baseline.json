@@ -1,0 +1,53 @@
+{
+  "generated_at": "2026-11-29T13:12:08",
+  "react_ran": false,
+  "groups": {
+    "intent_classify": {
+      "total": 22,
+      "pass": 19,
+      "rate": 86.4
+    },
+    "colloquial": {
+      "total": 6,
+      "pass": 6,
+      "rate": 100.0
+    },
+    "refusal": {
+      "total": 10,
+      "pass": 10,
+      "rate": 100.0
+    },
+    "multi_step": {
+      "total": 3,
+      "pass": 0,
+      "rate": null
+    }
+  },
+  "failures": [
+    {
+      "id": 32,
+      "category": "intent_classify",
+      "expect": "refund_exchange",
+      "actual": "chitchat",
+      "question": "那这单呢",
+      "failure_type": "MISS_INTENT"
+    },
+    {
+      "id": 34,
+      "category": "intent_classify",
+      "expect": "refund_exchange",
+      "actual": "policy",
+      "question": "帮我查下物流顺便看能不能退",
+      "failure_type": "MISS_INTENT"
+    },
+    {
+      "id": 41,
+      "category": "intent_classify",
+      "expect": "chitchat",
+      "actual": "policy",
+      "question": "发票怎么开",
+      "failure_type": "MISS_INTENT"
+    }
+  ],
+  "react_cases": []
+}

@@ -1,0 +1,18 @@
+services:
+  app:
+    build: .
+    container_name: ecommerce-agents
+    ports:
+      - "8002:8002"
+    environment:
+      # 容器内访问宿主机上的 Ollama；若 Ollama 也容器化，改为其服务名
+      LLM_BASE_URL: http://host.docker.internal:11434/v1
+      LLM_API_KEY: ollama
+      LLM_MODEL: qwen2.5:3b
+    env_file:
+      - ./backend/.env
+    volumes:
+      - ./data:/app/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped

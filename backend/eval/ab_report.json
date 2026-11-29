@@ -1,0 +1,92 @@
+{
+  "baseline": {
+    "variant": "baseline",
+    "requests": 3,
+    "multi_step_coverage": 0.0,
+    "avg_steps": 0.67,
+    "avg_tokens": 1107.7,
+    "rows": [
+      {
+        "id": 29,
+        "question": "我上礼拜买的耳机坏了能退吗",
+        "tools": [
+          "list_orders"
+        ],
+        "covered": false,
+        "steps": 1,
+        "reply": "找到了！你11月12号下单的「无线降噪耳机 AirBuds Pro」（订单号 JD20261112002）目前是「配送中」状态，还没签收。\n\n根据平台售后政策，",
+        "elapsed_ms": 4421.5
+      },
+      {
+        "id": 30,
+        "question": "我的快递到哪了，还要几天",
+        "tools": [],
+        "covered": false,
+        "steps": 0,
+        "reply": "好的，我等您提供订单号，马上帮您查物流～",
+        "elapsed_ms": 1422.9
+      },
+      {
+        "id": 31,
+        "question": "那台 2499 的扫地机器人还在保修吗",
+        "tools": [
+          "list_orders"
+        ],
+        "covered": false,
+        "steps": 1,
+        "reply": "找到了，你11月20号下单的那台2499元的扫地机器人（X9），目前还在待发货状态。\n\n根据平台售后政策，整机保修期从签收日起算1年。它还没发货，自然还没开始保",
+        "elapsed_ms": 3654.0
+      }
+    ]
+  },
+  "experiment": {
+    "variant": "experiment",
+    "requests": 3,
+    "multi_step_coverage": 0.667,
+    "avg_steps": 1.67,
+    "avg_tokens": 1534.0,
+    "rows": [
+      {
+        "id": 29,
+        "question": "我上礼拜买的耳机坏了能退吗",
+        "tools": [
+          "list_orders",
+          "policy_search"
+        ],
+        "covered": true,
+        "steps": 2,
+        "reply": "你这副耳机是质量问题的话，签收后15天内都能换货，运费也由我们承担～  \n不过目前订单还在「配送中」，还没签收。等你收到后如果发现故障，随时来找我帮你处理换货哈",
+        "elapsed_ms": 5641.0
+      },
+      {
+        "id": 30,
+        "question": "我的快递到哪了，还要几天",
+        "tools": [
+          "list_orders",
+          "track_logistics"
+        ],
+        "covered": true,
+        "steps": 2,
+        "reply": "你的耳机订单（JD20261112002）目前物流状态是：  \n✅ 已到达上海转运中心，正在派送中  \n\n最新节点时间：2026-11-14 10:20  \n通",
+        "elapsed_ms": 6771.8
+      },
+      {
+        "id": 31,
+        "question": "那台 2499 的扫地机器人还在保修吗",
+        "tools": [
+          "list_orders"
+        ],
+        "covered": false,
+        "steps": 1,
+        "reply": "找到了！你11月20日下单的那台2499元扫地机器人（订单号 JD20261120003），目前状态是“待发货”，还没发出，所以还没开始计算保修期。\n\n不过别担",
+        "elapsed_ms": 4646.0
+      }
+    ]
+  },
+  "comparison": {
+    "delta_coverage": 0.667,
+    "avg_steps_delta": 1.0,
+    "recommend_adopt": true,
+    "note": "样本量小，结论仅作原型演示；生产应扩大样本并做显著性检验。"
+  }
+}

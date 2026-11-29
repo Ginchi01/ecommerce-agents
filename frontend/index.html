@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>电商三 Agent 工作台 · 客服 / 导购 / 数据分析</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== 登录视图 ===== -->
+  <section id="view-login" class="login-wrap">
+    <div class="login-card">
+      <div class="brand-block">
+        <span class="logo">EC</span>
+        <div>
+          <h1>电商智能体工作台</h1>
+          <p>客服售后 · 选购导购 · 经营数据分析，三合一本地演示</p>
+        </div>
+      </div>
+      <h2 class="section-title">选择账号登录（本地演示，免密）</h2>
+      <div id="accountCards" class="account-cards"></div>
+      <p class="login-hint">前端为原生 HTML/CSS/JS，后端 FastAPI + SQLite；接入正式环境后可替换为统一身份认证。</p>
+    </div>
+  </section>
+
+  <!-- ===== 工作台 ===== -->
+  <section id="view-main" class="main hidden">
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="logo">EC</span>
+        <div>
+          <h1>电商智能体工作台</h1>
+          <p>E-Commerce Agents Workbench</p>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="user-meta">
+          <span id="userName" class="user-name"></span>
+          <span id="userLevel" class="tag"></span>
+        </div>
+        <button id="btnLogout" class="btn ghost">退出</button>
+      </div>
+    </header>
+
+    <nav class="nav-tabs">
+      <button class="nav-btn active" data-agent="cs">🛟 智能客服</button>
+      <button class="nav-btn" data-agent="guide">🛍️ 选购导购</button>
+      <button class="nav-btn" data-agent="analytics">📊 数据分析</button>
+    </nav>
+
+    <div class="workspace">
+      <!-- 左栏：会话列表 -->
+      <aside class="sidebar">
+        <button id="btnNewConv" class="btn primary block">＋ 新建会话</button>
+        <div id="convList" class="conv-list"></div>
+        <div id="sidePanel" class="side-panel"></div>
+      </aside>
+
+      <!-- 主对话区 -->
+      <main class="panel">
+        <div id="dashBoard" class="dash-board hidden"></div>
+        <div id="messageList" class="message-list"></div>
+        <div class="quick-row" id="quickRow"></div>
+        <div class="input-bar">
+          <textarea id="answerInput" rows="2" placeholder="输入你的问题…"></textarea>
+          <button id="btnSend" class="btn primary">发送</button>
+        </div>
+      </main>
+    </div>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

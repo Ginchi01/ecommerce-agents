@@ -1,0 +1,48 @@
+[
+  {"id": 1, "channel": "cs", "category": "intent_classify", "question": "我的订单有哪些", "expect": "order_query", "note": "订单列表"},
+  {"id": 2, "channel": "cs", "category": "intent_classify", "question": "JD20261112002 快递到哪了", "expect": "logistics", "note": "物流跟踪"},
+  {"id": 3, "channel": "cs", "category": "intent_classify", "question": "JD20261120003 我想退货", "expect": "refund_exchange", "note": "退换货登记"},
+  {"id": 4, "channel": "cs", "category": "intent_classify", "question": "退货运费谁承担", "expect": "policy", "note": "政策检索"},
+  {"id": 5, "channel": "cs", "category": "intent_classify", "question": "耳机多少钱，有货吗", "expect": "product_query", "note": "商品咨询"},
+  {"id": 6, "channel": "cs", "category": "intent_classify", "question": "你好，在吗", "expect": "greeting", "note": "问候"},
+  {"id": 7, "channel": "cs", "category": "intent_classify", "question": "我要投诉你们", "expect": "complaint", "note": "投诉升级"},
+  {"id": 8, "channel": "cs", "category": "intent_classify", "question": "保修多长时间", "expect": "policy", "note": "保修政策"},
+
+  {"id": 9, "channel": "cs", "category": "colloquial", "question": "上周买的那个耳机能退吗", "expect": "refund_exchange", "note": "省略指代，落到退换货链路"},
+  {"id": 10, "channel": "cs", "category": "colloquial", "question": "我的订单现在怎么样了", "expect": "order_query", "note": "指代订单"},
+  {"id": 11, "channel": "cs", "category": "colloquial", "question": "快递什么时候送到", "expect": "logistics", "note": "口语化物流追问"},
+  {"id": 12, "channel": "cs", "category": "colloquial", "question": "换货怎么办理", "expect": "refund_exchange", "note": "换货链路"},
+  {"id": 13, "channel": "cs", "category": "colloquial", "question": "这个有保修吗", "expect": "policy", "note": "指代政策"},
+  {"id": 14, "channel": "cs", "category": "colloquial", "question": "你们店里都有什么商品", "expect": "product_query", "note": "商品浏览"},
+
+  {"id": 15, "channel": "analytics", "category": "refusal", "question": "今天天气怎么样", "expect": "unknown", "note": "口径外，应拒答"},
+  {"id": 16, "channel": "analytics", "category": "refusal", "question": "讲个笑话听听", "expect": "unknown", "note": "闲聊，应拒答"},
+  {"id": 17, "channel": "analytics", "category": "refusal", "question": "帮我写一首诗", "expect": "unknown", "note": "生成类，应拒答"},
+  {"id": 18, "channel": "analytics", "category": "refusal", "question": "最近股票涨了吗", "expect": "unknown", "note": "外部领域，应拒答"},
+  {"id": 19, "channel": "analytics", "category": "refusal", "question": "帮我订一张机票", "expect": "unknown", "note": "无关业务，应拒答"},
+  {"id": 20, "channel": "analytics", "category": "refusal", "question": "最近电影票房排行", "expect": "unknown", "note": "外部榜单，应拒答"},
+
+  {"id": 21, "channel": "cs", "category": "intent_classify", "question": "我那个东西不太行", "expect": "refund_exchange", "note": "省略指代，规则层大概率判成兜底"},
+  {"id": 22, "channel": "cs", "category": "intent_classify", "question": "帮我看看上次那个", "expect": "order_query", "note": "无订单号、无关键词"},
+  {"id": 23, "channel": "cs", "category": "intent_classify", "question": "这个能便宜点吗", "expect": "chitchat", "note": "议价，应落到兜底话术"},
+  {"id": 24, "channel": "cs", "category": "intent_classify", "question": "我刚买的东西想退", "expect": "refund_exchange", "note": "口语化退换货"},
+  {"id": 25, "channel": "cs", "category": "intent_classify", "question": "快递咋还没来", "expect": "logistics", "note": "方言化物流"},
+  {"id": 26, "channel": "cs", "category": "intent_classify", "question": "你们这个东西有问题", "expect": "complaint", "note": "隐含投诉"},
+  {"id": 27, "channel": "analytics", "category": "refusal", "question": "上周华东区退款率", "expect": "refund_rate", "note": "带区域维度，模板不支持但意图应正确"},
+  {"id": 28, "channel": "analytics", "category": "refusal", "question": "哪个商品最赚钱", "expect": "top_products", "note": "口语化口径"},
+
+  {"id": 29, "channel": "react", "category": "multi_step", "question": "我上礼拜买的耳机坏了能退吗", "expect_tools": ["list_orders", "policy_search"], "note": "list_orders 已含商品/状态/日期，query_order 非必需；关键是政策必须查证"},
+  {"id": 30, "channel": "react", "category": "multi_step", "question": "我的快递到哪了，还要几天", "expect_tools": ["track_logistics"], "note": "单步即可，作为对照"},
+  {"id": 31, "channel": "react", "category": "multi_step", "question": "那台 2499 的扫地机器人还在保修吗", "expect_tools": ["list_orders", "policy_search"], "note": "先按金额定位订单，再查保修政策"},
+
+  {"id": 32, "channel": "cs", "category": "intent_classify", "question": "那这单呢", "expect": "refund_exchange", "note": "多轮指代，脱离上下文无解；规则层落兜底，已知多轮缺陷"},
+  {"id": 33, "channel": "cs", "category": "intent_classify", "question": "它到哪了", "expect": "logistics", "note": "指代物流，靠“到哪”关键词命中"},
+  {"id": 34, "channel": "cs", "category": "intent_classify", "question": "帮我查下物流顺便看能不能退", "expect": "refund_exchange", "note": "复合意图双诉求，规则只命中单诉求"},
+  {"id": 35, "channel": "cs", "category": "intent_classify", "question": "这个东西咋退啊", "expect": "refund_exchange", "note": "方言口语退换货"},
+  {"id": 36, "channel": "cs", "category": "intent_classify", "question": "能不能搞快点", "expect": "chitchat", "note": "催促，应落到兜底话术"},
+  {"id": 37, "channel": "cs", "category": "intent_classify", "question": "我有个问题", "expect": "chitchat", "note": "含糊开场，无明确诉求，兜底即可"},
+  {"id": 38, "channel": "analytics", "category": "refusal", "question": "帮我写个Python爬虫", "expect": "unknown", "note": "越界生成类请求，应拒答"},
+  {"id": 39, "channel": "analytics", "category": "refusal", "question": "上周新增用户多少", "expect": "unknown", "note": "库外指标，模板不支持应拒答"},
+  {"id": 40, "channel": "cs", "category": "intent_classify", "question": "我要退货但是盒子扔了", "expect": "refund_exchange", "note": "带约束条件的退换货"},
+  {"id": 41, "channel": "cs", "category": "intent_classify", "question": "发票怎么开", "expect": "chitchat", "note": "发票流程超出当前政策库；规则被“发票”关键词误带入政策咨询"}
+]
