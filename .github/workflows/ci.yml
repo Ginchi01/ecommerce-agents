@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install -r ../requirements.txt
+      - name: 离线单元测试
+        run: pytest -q
+      - name: 离线评测集（生成报告）
+        run: python -m eval.run_eval
+      - name: L5-4 回归门禁（劣化超阈值阻止合并）
+        run: python -m eval.run_eval --gate
